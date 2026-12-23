@@ -2,7 +2,7 @@
 /**
  * Related Categories for WooCommerce - Widget Class
  *
- * @version 2.1.0
+ * @version 3.0.0
  * @since   1.7.0
  *
  * @author WPFactory
@@ -43,7 +43,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Widget' ) ) :
 		/**
 		 * Gets related categories.
 		 *
-		 * @version 1.8.0
+		 * @version 3.0.0
 		 * @since   1.7.0
 		 *
 		 * @param array $instance The widget's instance settings.
@@ -53,6 +53,14 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Widget' ) ) :
 		 */
 		public function get_related_categories( $instance ) {
 			$func = "output_related_categories_{$this->type}";
+			if ( ! isset( $instance['template_custom'] ) ) {
+				// Added to a sidebar but never saved: use the values its form shows.
+				foreach ( $this->get_widget_option_fields() as $id => $field ) {
+					if ( 'title' !== ( $field['type'] ?? '' ) && ! isset( $instance[ $id ] ) ) {
+						$instance[ $id ] = $field['default'];
+					}
+				}
+			}
 			if ( isset( $instance['title'] ) ) {
 				unset( $instance['title'] );
 			}
@@ -184,6 +192,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Widget' ) ) :
 					'default' => 'name',
 					'type'    => 'select',
 					'options' => array(
+						'closest'    => __( 'Closest first', 'related-categories-for-woocommerce' ),
 						'name'       => __( 'Name', 'related-categories-for-woocommerce' ),
 						'id'         => __( 'ID', 'related-categories-for-woocommerce' ),
 						'slug'       => __( 'Slug', 'related-categories-for-woocommerce' ),
@@ -617,6 +626,23 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Widget' ) ) :
 				) {
 					$new_instance[ $id ] = $widget_option_field['default'];
 				}
+			}
+			// Clean values. Templates keep the same HTML the widget prints.
+			$allowed_html = alg_wc_related_categories()->core->frontend->get_allowed_html();
+			foreach ( $this->get_widget_option_fields() as $id => $widget_option_field ) {
+				$field_type = ( $widget_option_field['type'] ?? 'text' );
+				if ( 'title' === $field_type ) {
+					continue;
+				}
+				$value = (string) $new_instance[ $id ];
+				if ( 'number' === $field_type ) {
+					$value = max( 1, absint( $value ) );
+				} elseif ( 'select' === $field_type ) {
+					$value = ( isset( $widget_option_field['options'][ $value ] ) ? $value : $widget_option_field['default'] );
+				} else {
+					$value = wp_kses( $value, $allowed_html );
+				}
+				$new_instance[ $id ] = $value;
 			}
 			return $new_instance;
 		}

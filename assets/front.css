@@ -1,0 +1,8 @@
+/* Related Categories: list and pill layouts. Colours and fonts come from the theme. */
+.alg-wc-rc-list, .alg-wc-rc-pills { list-style: none; margin: 0 0 1.5em; padding: 0; }
+.alg-wc-rc-list li { margin: 0; padding: .4em 0; border-bottom: 1px solid rgba(127, 127, 127, .25); }
+.alg-wc-rc-list li:last-child { border-bottom: 0; }
+.alg-wc-rc-pills { display: flex; flex-wrap: wrap; gap: .5em; }
+.alg-wc-rc-pills li { margin: 0; }
+.alg-wc-rc-pills a { display: inline-block; padding: .45em 1.1em; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; line-height: 1.3; }
+.alg-wc-rc-pills a:hover, .alg-wc-rc-pills a:focus-visible { text-decoration: underline; }

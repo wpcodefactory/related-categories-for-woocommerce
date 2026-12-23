@@ -2,7 +2,7 @@
 /**
  * Related Categories for WooCommerce - Frontend Class
  *
- * @version 2.1.0
+ * @version 3.0.0
  * @since   1.7.0
  *
  * @author WPFactory
@@ -53,6 +53,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 		public function __construct() {
 			if ( ! is_admin() ) {
 				add_action( 'init', array( $this, 'init' ) );
+			} else {
+				// Preview and link map use the same rules as the shop.
+				add_filter( 'alg_wc_related_categories_loop', array( $this, 'check_visibility_loop' ), 10, 2 );
 			}
 		}
 
@@ -84,9 +87,10 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			$value = ( $args[ $option ] ?? $this->get_core()->options[ $type ][ $option ] );
 
 			if ( 'template_header' === $option ) { // for proper translation loading.
+				$title = (string) ( $args['title'] ?? $this->get_core()->options[ $type ]['title'] );
 				$value = str_replace(
 					'%title%',
-					__( 'Related categories', 'related-categories-for-woocommerce' ),
+					( '' !== $title ? wp_kses_post( $title ) : __( 'Related categories', 'related-categories-for-woocommerce' ) ),
 					$value
 				);
 			}
@@ -180,11 +184,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			if ( ! $product_category_id && is_product_category() ) {
 				$product_category_id = get_queried_object_id();
 			}
-			$this->output_related_categories(
-				$this->get_core()->get_related_categories_loop( $product_category_id ),
-				'loop',
-				$args
-			);
+			$related_categories = $this->get_core()->get_related_categories_loop( $product_category_id );
+			$this->maybe_sort_closest( $related_categories, 'loop', $product_category_id, $args );
+			$this->output_related_categories( $related_categories, 'loop', $args );
 		}
 
 		/**
@@ -199,7 +201,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 		public function output_related_categories_single( $product = false, $args = array() ) {
 			if ( ! $product ) {
 				if ( is_product() ) {
-					$product = wc_get_product( get_the_ID() );
+					// The product of this page, also in a sidebar or after another query changed the current post.
+					$product = wc_get_product( get_queried_object_id() );
 				}
 			} elseif ( is_numeric( $product ) ) {
 				$product = wc_get_product( $product );
@@ -209,11 +212,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 				is_object( $product ) &&
 				is_a( $product, 'WC_Product' )
 			) {
-				$this->output_related_categories(
-					$this->get_core()->get_related_categories_single( $product ),
-					'single',
-					$args
-				);
+				$related_categories = $this->get_core()->get_related_categories_single( $product );
+				$this->maybe_sort_closest( $related_categories, 'single', $product, $args );
+				$this->output_related_categories( $related_categories, 'single', $args );
 			}
 		}
 
@@ -231,13 +232,146 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			$allowed_html['img']['srcset'] = true;
 			$allowed_html['img']['sizes']  = true;
 
+			// Drawing-only SVG, for icons in own templates (no links, scripts, styles or outside files).
+			$svg = array_fill_keys(
+				array( 'class', 'width', 'height', 'viewbox', 'xmlns', 'fill', 'fill-rule', 'clip-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-opacity', 'opacity', 'transform', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'aria-hidden', 'aria-label', 'role', 'focusable', 'preserveaspectratio' ),
+				true
+			);
+			foreach ( array( 'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'title' ) as $tag ) {
+				$allowed_html[ $tag ] = $svg;
+			}
+
 			return $allowed_html;
+		}
+
+		/**
+		 * "Closest first": put the ids in order and tell the query to keep it.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array          $related_categories Category ids.
+		 * @param string         $type               `single` or `loop`.
+		 * @param WC_Product|int $object             Product or category id.
+		 * @param array          $args               Additional arguments.
+		 */
+		public function maybe_sort_closest( &$related_categories, $type, $object, &$args ) {
+			if ( $related_categories && 'closest' === $this->get_option_with_args( $type, 'orderby', $args ) ) {
+				$related_categories = $this->get_core()->sort_by_closeness( $related_categories, $this->get_core()->get_context( $type, $object ) );
+				$args['orderby']    = 'include';
+				$args['order']      = 'ASC';
+			}
+		}
+
+		/**
+		 * Layout to print: `default` (image grid), `custom` (own template), `list` or `pills`. Unknown values fall back to
+		 * the grid instead of breaking the page.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $type `single` or `loop`.
+		 * @param array  $args Additional arguments.
+		 *
+		 * @return string
+		 */
+		public function get_layout( $type, $args = array() ) {
+			$template_type = (string) $this->get_option_with_args( $type, 'template_type', $args );
+			if ( in_array( $template_type, array( 'list', 'pills' ), true ) ) {
+				return $template_type;
+			}
+			if ( isset( $args['template_type'] ) && ! isset( $args['layout'] ) ) {
+				return ( 'custom' === $template_type ? 'custom' : 'default' );
+			}
+			$layout = (string) $this->get_option_with_args( $type, 'layout', $args );
+			if ( in_array( $layout, array( 'list', 'pills' ), true ) ) {
+				return $layout;
+			}
+			return ( 'custom' === $template_type && 'grid' !== $layout ? 'custom' : 'default' );
+		}
+
+		/**
+		 * The categories a page really shows, after "hide empty", order and limit.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array  $related_categories Category ids.
+		 * @param string $type               `single` or `loop`.
+		 * @param array  $args               Additional arguments.
+		 * @param int    $total              Set to the number before the limit.
+		 *
+		 * @return WP_Term[]
+		 */
+		public function get_shown_terms( $related_categories, $type, $args = array(), &$total = 0 ) {
+			$total = 0;
+			if ( empty( $related_categories ) ) {
+				return array();
+			}
+			$orderby = $this->get_option_with_args( $type, 'orderby', $args );
+			if ( 'random' === $orderby ) {
+				$orderby = 'include';
+				shuffle( $related_categories );
+			}
+			$hide_empty = filter_var( $this->get_option_with_args( $type, 'hide_empty', $args ), FILTER_VALIDATE_BOOLEAN );
+			$terms      = get_terms(
+				array(
+					'taxonomy'   => 'product_cat',
+					'hide_empty' => $hide_empty,
+					'orderby'    => $orderby,
+					'order'      => $this->get_option_with_args( $type, 'order', $args ),
+					'include'    => $related_categories,
+					'pad_counts' => true,
+				)
+			);
+			if ( is_wp_error( $terms ) ) {
+				return array();
+			}
+			if ( $hide_empty ) {
+				$terms = array_values( array_filter( $terms, fn( $term ) => 0 !== (int) $term->count ) );
+			}
+			$total = count( $terms );
+			$limit = (int) $this->get_option_with_args( $type, 'limit', $args );
+			return ( $limit > 0 ? array_slice( $terms, 0, $limit ) : $terms );
+		}
+
+		/**
+		 * List and pills: real links, one small stylesheet, no script.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array  $related_categories Category ids.
+		 * @param string $type               `single` or `loop`.
+		 * @param array  $args               Additional arguments.
+		 * @param string $layout             `list` or `pills`.
+		 *
+		 * @return string|false
+		 */
+		public function output_related_categories_links( $related_categories, $type, $args, $layout ) {
+			$items = '';
+			foreach ( $this->get_shown_terms( $related_categories, $type, $args ) as $term ) {
+				$link = get_term_link( $term );
+				if ( ! is_wp_error( $link ) ) {
+					$items .= '<li><a href="' . esc_url( $link ) . '">' . esc_html( $term->name ) . '</a></li>';
+				}
+			}
+			if ( '' === $items ) {
+				return false;
+			}
+			wp_enqueue_style(
+				'alg-wc-related-categories',
+				alg_wc_related_categories()->plugin_url() . '/assets/front.css',
+				array(),
+				alg_wc_related_categories()->version
+			);
+			return '<ul class="alg-wc-rc-' . $layout . '">' . $items . '</ul>';
 		}
 
 		/**
 		 * Output related categories.
 		 *
-		 * @version 2.1.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @param array  $related_categories Array of related categories.
@@ -251,8 +385,14 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 		 */
 		public function output_related_categories( $related_categories, $type, $args = array() ) {
 			if ( $related_categories ) {
-				$output_func = 'output_related_categories_' . $this->get_option_with_args( $type, 'template_type', $args );
-				$output      = $this->$output_func( $related_categories, $type, $args );
+				$layout = $this->get_layout( $type, $args );
+				if ( 'custom' === $layout ) {
+					$output = $this->output_related_categories_custom( $related_categories, $type, $args );
+				} elseif ( 'default' === $layout ) {
+					$output = $this->output_related_categories_default( $related_categories, $type, $args );
+				} else {
+					$output = $this->output_related_categories_links( $related_categories, $type, $args, $layout );
+				}
 				if ( ! empty( $output ) ) {
 					remove_shortcode( 'alg_wc_related_categories_' . $type );
 					$template_header = do_shortcode( $this->get_option_with_args( $type, 'template_header', $args ) );
@@ -297,7 +437,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 							$all_terms[] = $term;
 						}
 					}
-					if ( empty( $current_term ) ) {
+					if ( empty( $current_term ) && is_product_category() ) {
 						$queried_object = get_queried_object();
 						if ( $queried_object && is_a( $queried_object, 'WP_Term' ) ) {
 							$current_term = array( $queried_object );
@@ -362,6 +502,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 				$terms                            = $this->prepare_terms( $terms, $type, $args );
 				$this->placeholder_image[ $type ] = $this->get_option_with_args( $type, 'placeholder_image', $args );
+				$this->image_size[ $type ]        = $this->get_option_with_args( $type, 'image_size', $args );
+				$columns                          = max( 1, absint( $this->get_option_with_args( $type, 'columns', $args ) ) );
 				if ( ! empty( $this->placeholder_image[ $type ] ) ) {
 					add_filter( 'woocommerce_placeholder_img_src', array( $this, 'placeholder_img_src_' . $type ) );
 				}
@@ -371,7 +513,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 					if ( $hide_empty && 0 === $term->count ) {
 						continue;
 					}
-					$column_nr          = ( $counter % $this->get_option_with_args( $type, 'columns', $args ) ) + 1;
+					$column_nr          = ( $counter % $columns ) + 1;
 					$thumbnail_id       = get_term_meta( $term->term_id, 'thumbnail_id', true );
 					$category_image_src = (
 						$thumbnail_id ?
@@ -384,7 +526,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 					$category_link      = get_term_link( $term );
 					$placeholders       = array(
 						'%category_id%'          => $term->term_id,
-						'%category_name%'        => $term->name,
+						'%category_name%'        => esc_attr( $term->name ), // Quotes would break title="%category_name%".
 						'%category_slug%'        => $term->slug,
 						'%category_description%' => $term->description,
 						'%category_count%'       => $term->count,
@@ -413,6 +555,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 					remove_filter( 'woocommerce_placeholder_img_src', array( $this, 'placeholder_img_src_' . $type ) );
 					$this->placeholder_image[ $type ] = false;
 				}
+				$this->image_size[ $type ] = false;
 				if ( ! empty( $output ) ) {
 					return implode( $this->get_option_with_args( $type, 'template_custom_glue', $args ), $output );
 				}
@@ -464,11 +607,13 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 				}
 			}
 
+			$columns = max( 1, absint( $this->get_option_with_args( $type, 'columns', $args ) ) );
+
 			// Shortcode output.
 			$shortcode_output = do_shortcode(
 				'[product_categories' .
-				' limit="' . $this->get_option_with_args( $type, 'limit', $args ) . '"' .
-				' columns="' . $this->get_option_with_args( $type, 'columns', $args ) . '"' .
+				' limit="' . esc_attr( $this->get_option_with_args( $type, 'limit', $args ) ) . '"' .
+				' columns="' . esc_attr( $columns ) . '"' .
 				' hide_empty="' . (
 					filter_var(
 						$this->get_option_with_args( $type, 'hide_empty', $args ),
@@ -477,8 +622,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 					1 :
 					0
 				) . '"' .
-				' orderby="' . $orderby . '"' .
-				' order="' . $this->get_option_with_args( $type, 'order', $args ) . '"' .
+				' orderby="' . esc_attr( $orderby ) . '"' .
+				' order="' . esc_attr( $this->get_option_with_args( $type, 'order', $args ) ) . '"' .
 				' ids="' . implode( ',', $related_categories ) . '"' .
 				']'
 			);
@@ -502,7 +647,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			}
 
 			return (
-				'<div class="woocommerce columns-' . $this->get_option_with_args( $type, 'columns', $args ) . '"></div>' !== $shortcode_output ?
+				'<div class="woocommerce columns-' . $columns . '"></div>' !== $shortcode_output ?
 				$shortcode_output :
 				false
 			);
@@ -619,6 +764,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			 * Available atts (same for `output_related_categories_loop_shortcode()`):
 			 *
 			 * 'template_type'
+			 * 'layout' (`grid`, `list` or `pills`)
+			 * 'title'
 			 * 'template_header'
 			 * 'template_footer'
 			 * 'template_custom'
@@ -633,6 +780,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 			 * 'remove_image'
 			 */
 
+			$atts       = (array) ( empty( $atts ) ? array() : $atts );
 			$product_id = ( $atts['product_id'] ?? false );
 			if ( '' !== $content ) {
 				$atts['template_custom'] = $content;
@@ -663,6 +811,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Frontend' ) ) :
 		 * @return string
 		 */
 		public function output_related_categories_loop_shortcode( $atts, $content = '' ) {
+			$atts                = (array) ( empty( $atts ) ? array() : $atts );
 			$product_category_id = ( $atts['product_category_id'] ?? false );
 			if ( '' !== $content ) {
 				$atts['template_custom'] = $content;

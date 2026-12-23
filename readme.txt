@@ -1,61 +1,113 @@
-=== Related Categories for WooCommerce ===
+=== Related Categories for WooCommerce: Category Links, Grid & Block ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
-Tags: woocommerce, related, categories, related categories, woo commerce
-Requires at least: 4.7
-Tested up to: 7.1
-Stable tag: 2.1.1
+Tags: woocommerce, related categories, product categories, internal linking, category grid
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Add "Related categories" section to single product and/or shop pages in WooCommerce.
+Show related product categories on WooCommerce product and category pages, so shoppers find the shelves next to the one they are on.
 
 == Description ==
 
-**Related Categories for WooCommerce** plugin lets you add "Related categories" section (similar to the standard "Related products" section) to the single product and/or shop (i.e., archives) pages in WooCommerce.
+**Related Categories for WooCommerce** adds a "Related categories" section to your product pages, your category pages, or both. Shoppers who like a rain jacket see Shirts, Men and Boots, not only more jackets.
 
-### ✅ Main Features ###
+The section prints normal links, with no slider and no JavaScript, so it works with your theme and helps shoppers and search engines move between your categories.
 
-* Automatically add "related categories" section to the **single product** pages and/or to **shop** pages.
-* Set categories **limit** (i.e., number of categories).
-* Set number of **columns**.
-* **Sort** categories by name, ID, random, count, etc.
-* **Automatically relate categories** by siblings, parents, children, etc.
-* Set **position** for the "related categories" section.
-* **Customize templates**, e.g., set header, footer and item HTML templates.
-* Optionally display related categories with a **widget** and/or with a **shortcode**.
-* And more...
+### Works by itself, or by hand ###
 
-### 🏆 Premium Version ###
+* **Automatic:** categories next to it, subcategories and parent categories, found through your category tree.
+* **By hand:** choose the related categories of each category in Products > Categories.
+* **Shops without subcategories:** show your main categories instead of an empty space.
+* **Closest first:** the nearest categories come first. Or sort by name, number of products, ID, slug, menu order or random.
 
-With [Related Categories for WooCommerce Pro](https://wpfactory.com/item/related-categories-for-woocommerce/) you can **manually relate** categories on:
+### Looks like your shop ###
 
-* per **product** basis,
-* per product **category** basis,
-* per product **tag** basis, and/or
-* per product **custom taxonomy** (e.g., product brands) basis.
+* Image grid, simple list or pills. All use your theme's colors and fonts.
+* Your own heading, number of categories, columns and place on the page.
+* Your own HTML template for full control.
+* Works with block themes: add the "Related Categories" block anywhere in the product or category template.
+* Also as a sidebar widget and as shortcodes: `[alg_wc_related_categories_single]` and `[alg_wc_related_categories_loop]`.
 
-### 🗘 Feedback ###
+### See it before your shoppers do ###
 
-* We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
-* [Visit plugin site](https://wpfactory.com/item/related-categories-for-woocommerce/).
+* **Preview:** pick a product or a category and see its section, with the reason each category is there, or why the page shows nothing.
+
+### Related Categories for WooCommerce Pro ###
+
+[Related Categories for WooCommerce Pro](https://wpfactory.com/item/related-categories-for-woocommerce/) adds:
+
+* **Link map:** all your categories in one table. See what each page shows, find categories nobody links to, and edit many at once.
+* **AI suggestions** in the link map. You check them, then save. Uses WPFactory AI credits.
+* Related categories chosen **per product**, **per tag** and **per brand** or other group.
+* **WPML and Polylang:** choose the categories once and use them in every language.
 
 == Installation ==
 
-1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Start by visiting plugin settings at "WPFactory > Related Categories".
+1. Go to Plugins > Add New, search for "Related Categories for WooCommerce" and install it.
+2. Activate the plugin. The section shows on your product pages right away.
+3. Change it in WPFactory > Related Categories.
 
 == Frequently Asked Questions ==
 
+= I activated the plugin. Where do I see it? =
+
+Open a product page: the section is below the description. To see why a page shows certain categories, or none, use WPFactory > Related Categories > Preview.
+
+= Can I choose the related categories myself? =
+
+Yes. Edit a category in Products > Categories and fill in "Related categories". With Pro you can also choose them per product, tag and brand, or for all categories in one table.
+
+= Can I show it on category pages too? =
+
+Yes. Switch it on in WPFactory > Related Categories > Category pages.
+
+= Does it work with block themes? =
+
+Yes. The section shows by itself, and there is a "Related Categories" block for the Site Editor.
+
+= Does it slow my shop down? =
+
+It adds no JavaScript to your shop. For very large category trees you can let the plugin remember the lists in the Tools tab.
+
 = Does your plugin support multi-language? =
 
-Yes, for WPML and Polylang translations, you can use our `[alg_wc_related_categories_translate]` shortcode directly in Templates.
+Yes. Use the `[alg_wc_related_categories_translate]` shortcode in the heading or the templates for WPML and Polylang. Example: `[alg_wc_related_categories_translate lang="DE" lang_text="Verwandte Kategorien" not_lang_text="Related categories"]`.
+
+= I updated from version 2. Did my pages change? =
+
+No. Your settings and your shop pages stay the same. The settings moved to WPFactory > Related Categories.
 
 == Screenshots ==
 
 1. Related Categories for WooCommerce - Frontend.
 
 == Changelog ==
+
+= 3.0.0 - 23/12/2026 =
+* New - One screen at WPFactory > Related Categories. The old WooCommerce settings tab opens it.
+* New - Preview: pick a product or category to see its section and why each category is there, or why it is empty.
+* New - Choose related categories by hand for each category (was Pro).
+* New - List and pills looks, next to the image grid. The heading has its own field.
+* New - "Related Categories" block for block themes.
+* New - "Closest first" order, and main categories for shops without subcategories. On for new shops, optional for current ones.
+* New - Pro: Link map. All categories in one table with what each page shows, categories nobody links to, and bulk editing.
+* New - Pro: AI suggestions in the link map (WPFactory AI credits). Nothing is saved until you click Save.
+* New - Pro: Pick brands and other groups from a list instead of typing.
+* Fix - An empty or 0 "Columns" value, or a wrong shortcode setting, no longer breaks the page.
+* Fix - "Transients" now follow edits, can be cleared, and no longer mix the lists of tags and brands.
+* Fix - Saving in the free version no longer switches off Pro settings.
+* Fix - A widget that was added but not edited showed nothing.
+* Fix - SVG icons in your own template are kept.
+* Fix - Pro: Categories chosen per tag or brand show when all automatic options are off.
+* Fix - Pro: The shortcode with a product ID uses that product's own categories.
+* Fix - Pro: "Always show first" no longer lists a tag or brand as a category.
+* Fix - Pro: Polylang products without a main language version keep their chosen categories.
+* Dev - Pro: WPFactory AI library added (v1.8.0).
+* Dev - Requires WordPress 6.0 and PHP 7.4.
+* Tested up to: 7.2.
 
 = 2.1.1 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -111,7 +163,7 @@ Yes, for WPML and Polylang translations, you can use our `[alg_wc_related_catego
 * Update plugin logo, banner.
 
 = 1.9.5 - 02/07/2023 =
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 
 = 1.9.4 - 18/06/2023 =
 * WC tested up to: 7.8.
@@ -238,6 +290,9 @@ Yes, for WPML and Polylang translations, you can use our `[alg_wc_related_catego
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+New screen with a preview, a block, and categories chosen by hand. Your settings and shop pages stay the same.
 
 = 1.0.0 =
 This is the first release of the plugin.

@@ -2,7 +2,7 @@
 /**
  * Related Categories for WooCommerce - Core Class
  *
- * @version 2.1.0
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -51,6 +51,16 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 		 * @var array
 		 */
 		public $options;
+
+		/**
+		 * Default options of this store.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var array
+		 */
+		public $default_options;
 
 		/**
 		 * Old options.
@@ -126,6 +136,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 					'image_size'                           => 'woocommerce_thumbnail',
 					'placeholder_image'                    => '',
 					'remove_image'                         => 'no',
+					'layout'                               => '',
+					'title'                                => '',
+					'fallback_top_level'                   => 'no',
 					'hide_related_products'                => 'no',
 				),
 				'loop'   => array(
@@ -160,11 +173,25 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 					'image_size'                           => 'woocommerce_thumbnail',
 					'placeholder_image'                    => '',
 					'remove_image'                         => 'no',
+					'layout'                               => '',
+					'title'                                => '',
+					'fallback_top_level'                   => 'no',
 					'visibility'                           => 'all',
 				),
 			);
-			$single          = get_option( 'alg_wc_related_categories_options_single', array() );
-			$loop            = get_option( 'alg_wc_related_categories_options_loop', array() );
+			$single          = (array) get_option( 'alg_wc_related_categories_options_single', array() );
+			$loop            = (array) get_option( 'alg_wc_related_categories_options_loop', array() );
+			if ( 'new' === $this->defaults_type() ) {
+				$new_defaults = array(
+					'orderby'             => 'closest',
+					'fallback_top_level'  => 'yes',
+					'relate_per_category' => 'yes',
+				);
+				foreach ( array( 'single', 'loop' ) as $type ) {
+					$default_options[ $type ] = array_merge( $default_options[ $type ], $new_defaults );
+				}
+			}
+			$this->default_options = $default_options;
 			$this->options   = array(
 				'single' => array_merge( $default_options['single'], $single ),
 				'loop'   => array_merge( $default_options['loop'], $loop ),
@@ -173,6 +200,30 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 			$this->options['advanced']['multi_language']       = get_option( 'alg_wc_related_categories_multi_language', 'no' );
 			$this->options['advanced']['do_use_transients']    = ( 'yes' === get_option( 'alg_wc_related_categories_use_transients', 'no' ) );
 			$this->options['advanced']['transient_expiration'] = get_option( 'alg_wc_related_categories_transient_expiration', DAY_IN_SECONDS );
+		}
+
+		/**
+		 * Which defaults this store uses. Stores that had the plugin before 3.0.0 keep the old ones ("legacy"), so their
+		 * pages do not change; new stores start with "Closest first" and the main categories as a fallback.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string `legacy` or `new`.
+		 */
+		public function defaults_type() {
+			$type = get_option( 'alg_wc_related_categories_defaults', '' );
+			if ( ! in_array( $type, array( 'legacy', 'new' ), true ) ) {
+				$type = 'new';
+				foreach ( array( 'version', 'options_single', 'options_loop' ) as $key ) {
+					if ( false !== get_option( 'alg_wc_related_categories_' . $key, false ) ) {
+						$type = 'legacy';
+						break;
+					}
+				}
+				update_option( 'alg_wc_related_categories_defaults', $type );
+			}
+			return $type;
 		}
 
 		/**
@@ -274,7 +325,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				return $transient;
 			}
 			// Filters.
-			$related_categories = apply_filters( 'alg_wc_related_categories_before_single', false );
+			$related_categories = apply_filters( 'alg_wc_related_categories_before_single', false, $product );
 			if ( false === $related_categories ) {
 				$related_categories = array();
 			} elseif ( apply_filters( 'alg_wc_related_categories_before_single_override', true, $related_categories, $product ) ) {
@@ -289,11 +340,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 			}
 			// Children, Siblings, Parents, Current, Per category.
 			if ( in_array( true, $relate_options, true ) ) {
-				$product_category_ids = apply_filters(
-					'alg_wc_related_categories_single_product_category_ids',
-					$product->get_category_ids(),
-					$product
-				);
+				$product_category_ids = $this->get_product_category_ids( $product );
 				if ( ! empty( $product_category_ids ) ) {
 					foreach ( $product_category_ids as $product_category_id ) {
 						$related_categories = $this->get_related_categories(
@@ -317,6 +364,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				$relate_options
 			);
 			$related_categories = array_unique( $related_categories );
+			if ( empty( $related_categories ) && 'yes' === $this->options['single']['fallback_top_level'] ) {
+				$related_categories = $this->get_main_categories( $this->get_product_category_ids( $product ) );
+			}
 			$this->transients->maybe_set(
 				'single',
 				$relate_options,
@@ -344,8 +394,12 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				return $transient;
 			}
 			$related_categories = array();
-			// Children, Siblings, Parents, Current, Per category.
-			if ( in_array( true, $relate_options, true ) ) {
+			// Children, Siblings, Parents, Current, Per category. Links chosen by hand on tags and brands (Pro) also run
+			// when every automatic option is off.
+			if (
+				in_array( true, $relate_options, true ) ||
+				apply_filters( 'alg_wc_related_categories_has_linked_archives', false )
+			) {
 				$related_categories = $this->get_related_categories(
 					$related_categories,
 					$product_category_id,
@@ -354,6 +408,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				if ( $product_category_id && $relate_options['current'] ) {
 					$related_categories[] = $product_category_id;
 				}
+			}
+			if ( empty( $related_categories ) && $product_category_id && 'yes' === $this->options['loop']['fallback_top_level'] ) {
+				$related_categories = $this->get_main_categories( array( $product_category_id ) );
 			}
 			$related_categories = apply_filters(
 				'alg_wc_related_categories_loop',
@@ -389,10 +446,11 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 						array(
 							'taxonomy'   => 'product_cat',
 							'hide_empty' => false,
+							'fields'     => 'ids',
 						)
 					); // i.e., all categories.
 					if ( ! empty( $children ) && ! is_wp_error( $children ) ) {
-						return wp_list_pluck( $children, 'term_id' );
+						return array_map( 'intval', $children );
 					}
 				} else {
 					$children = get_term_children( $product_category_id, 'product_cat' );
@@ -406,10 +464,11 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 						'taxonomy'   => 'product_cat',
 						'parent'     => $product_category_id,
 						'hide_empty' => false,
+						'fields'     => 'ids',
 					)
 				);
 				if ( ! empty( $children ) && ! is_wp_error( $children ) ) {
-					return wp_list_pluck( $children, 'term_id' );
+					return array_map( 'intval', $children );
 				}
 			}
 			return array();
@@ -510,6 +569,9 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 						)
 					);
 				}
+				if ( ! empty( $relate_options['per_category'] ) ) {
+					$related_categories = array_merge( $related_categories, $this->get_linked_ids( $product_category_id ) );
+				}
 			}
 			return apply_filters(
 				'alg_wc_related_categories',
@@ -517,6 +579,175 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				$product_category_id,
 				$relate_options
 			);
+		}
+
+		/**
+		 * Category ids of a product (of the parent product for a variation).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param WC_Product $product The product object.
+		 *
+		 * @return array
+		 */
+		public function get_product_category_ids( $product ) {
+			$ids = $product->get_category_ids();
+			if ( empty( $ids ) && $product->get_parent_id() ) {
+				$parent = wc_get_product( $product->get_parent_id() );
+				$ids    = ( $parent ? $parent->get_category_ids() : array() );
+			}
+			return apply_filters( 'alg_wc_related_categories_single_product_category_ids', $ids, $product );
+		}
+
+		/**
+		 * Categories chosen by hand for a term.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param int $term_id Term id.
+		 *
+		 * @return array
+		 */
+		public function get_linked_ids( $term_id ) {
+			$ids = get_term_meta(
+				apply_filters( 'alg_wc_related_categories_per_term_id', $term_id ),
+				'_alg_wc_related_categories_ids',
+				true
+			);
+			return $this->clean_linked_ids( $ids );
+		}
+
+		/**
+		 * Stored ids as a list of numbers, in the visitor's language (Pro maps them).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param mixed $ids Stored value.
+		 *
+		 * @return array
+		 */
+		public function clean_linked_ids( $ids ) {
+			$ids = ( empty( $ids ) ? array() : array_values( array_filter( array_map( 'intval', (array) $ids ) ) ) );
+			return apply_filters( 'alg_wc_related_categories_linked_ids', $ids );
+		}
+
+		/**
+		 * Main (top-level) categories, without the given ones and without WooCommerce's default category.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $exclude Category ids to leave out.
+		 *
+		 * @return array
+		 */
+		public function get_main_categories( $exclude ) {
+			$exclude   = array_map( 'intval', (array) $exclude );
+			$exclude[] = (int) get_option( 'default_product_cat', 0 );
+			return array_values( array_diff( $this->get_category_children( 0, false ), $exclude ) );
+		}
+
+		/**
+		 * The categories a page belongs to, and those chosen by hand for it. Used by "Closest first", Preview and the link map.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string         $type   `single` or `loop`.
+		 * @param WC_Product|int $object Product, or category id (0 on tag and brand pages).
+		 *
+		 * @return array array( 'sources' => array, 'linked' => array )
+		 */
+		public function get_context( $type, $object ) {
+			$sources = ( 'single' === $type ? $this->get_product_category_ids( $object ) : array_filter( array( (int) $object ) ) );
+			$linked  = array();
+			if ( 'yes' === $this->options[ $type ]['relate_per_category'] ) {
+				foreach ( $sources as $id ) {
+					$linked = array_merge( $linked, $this->get_linked_ids( $id ) );
+				}
+			}
+			return array(
+				'sources' => array_map( 'intval', $sources ),
+				'linked'  => array_map( 'intval', (array) apply_filters( 'alg_wc_related_categories_context_linked', $linked, $type, $object ) ),
+			);
+		}
+
+		/**
+		 * How a category relates to a page: `linked`, `current`, `child`, `sibling`, `parent`, `near` or `other`, with a
+		 * distance (smaller is closer).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param int   $id      Category id.
+		 * @param array $context See get_context().
+		 *
+		 * @return array array( relation, distance )
+		 */
+		public function get_relation( $id, $context ) {
+			$id     = (int) $id;
+			$linked = array_search( $id, $context['linked'], true );
+			if ( false !== $linked ) {
+				return array( 'linked', $linked - 10000 );
+			}
+			$best = array( 'other', 1000 );
+			$path = array_merge( array( $id ), get_ancestors( $id, 'product_cat', 'taxonomy' ) );
+			foreach ( $context['sources'] as $source ) {
+				$source_path = array_merge( array( $source ), get_ancestors( $source, 'product_cat', 'taxonomy' ) );
+				$common      = array_values( array_intersect( $source_path, $path ) );
+				if ( $common ) {
+					$up       = array_search( $common[0], $source_path, true );
+					$down     = array_search( $common[0], $path, true );
+					$distance = 20 * $up + 10 * $down + ( $up && ! $down ? 15 : 0 );
+				} else {
+					$up       = count( $source_path );
+					$down     = count( $path );
+					$distance = 500 + 20 * $up + 10 * $down;
+				}
+				if ( $distance < $best[1] ) {
+					$relation = 'near';
+					if ( ! $up ) {
+						$relation = ( $down ? 'child' : 'current' );
+					} elseif ( ! $down ) {
+						$relation = 'parent';
+					} elseif ( 1 === $up && 1 === $down ) {
+						$relation = 'sibling';
+					} elseif ( ! $common ) {
+						$relation = 'other';
+					}
+					$best = array( $relation, $distance );
+				}
+			}
+			return $best;
+		}
+
+		/**
+		 * Sort ids: chosen by hand first, then the closest in the category tree, then by name.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array $ids     Category ids.
+		 * @param array $context See get_context().
+		 *
+		 * @return array
+		 */
+		public function sort_by_closeness( $ids, $context ) {
+			$rows = array();
+			foreach ( array_unique( array_map( 'intval', $ids ) ) as $id ) {
+				$term   = get_term( $id, 'product_cat' );
+				$rows[] = array( $id, $this->get_relation( $id, $context )[1], ( $term && ! is_wp_error( $term ) ? $term->name : '' ) );
+			}
+			usort(
+				$rows,
+				function ( $a, $b ) {
+					return ( $a[1] === $b[1] ? strnatcasecmp( $a[2], $b[2] ) : $a[1] - $b[1] );
+				}
+			);
+			return wp_list_pluck( $rows, 0 );
 		}
 	}
 

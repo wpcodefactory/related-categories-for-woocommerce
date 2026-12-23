@@ -2,7 +2,7 @@
 /**
  * Related Categories for WooCommerce - Main Class
  *
- * @version 2.1.0
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -51,6 +51,16 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		 * @var Alg_WC_Related_Categories_Core
 		 */
 		public $core;
+
+		/**
+		 * Admin screens.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var Alg_WC_Related_Categories_Admin
+		 */
+		public $admin;
 
 		/**
 		 * Main Alg_WC_Related_Categories Instance.
@@ -140,6 +150,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		 */
 		public function includes() {
 			$this->core = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-related-categories-core.php';
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-related-categories-block.php';
+			new Alg_WC_Related_Categories_Block();
 		}
 
 		/**
@@ -155,11 +167,15 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 			// "Recommendations" page.
 			add_action( 'init', array( $this, 'add_cross_selling_library' ) );
 
-			// WC Settings tab as WPFactory submenu item.
-			add_action( 'init', array( $this, 'move_wc_settings_tab_to_wpfactory_menu' ) );
+			// Screens.
+			require_once plugin_dir_path( __FILE__ ) . 'admin/class-alg-wc-related-categories-admin.php';
+			$this->admin = new Alg_WC_Related_Categories_Admin();
 
-			// Settings.
-			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+			// "Related categories" field on category screens.
+			if ( in_array( 'yes', array( $this->core->options['single']['relate_per_category'], $this->core->options['loop']['relate_per_category'] ), true ) ) {
+				require_once plugin_dir_path( __FILE__ ) . 'admin/class-alg-wc-related-categories-term-fields.php';
+				new Alg_WC_Related_Categories_Term_Fields( array( 'product_cat' ) );
+			}
 
 			// Version update.
 			if ( get_option( 'alg_wc_related_categories_version', '' ) !== $this->version ) {
@@ -180,13 +196,13 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		public function action_links( $links ) {
 			$custom_links = array();
 
-			$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_related_categories' ) . '">' .
+			$custom_links[] = '<a href="' . esc_url( Alg_WC_Related_Categories_Admin::url() ) . '">' .
 				__( 'Settings', 'related-categories-for-woocommerce' ) .
 			'</a>';
 
 			if ( 'related-categories-for-woocommerce.php' === basename( ALG_WC_RELATED_CATEGORIES_FILE ) ) {
-				$custom_links[] = '<a target="_blank" style="font-weight: bold; color: green;" href="https://wpfactory.com/item/related-categories-for-woocommerce/">' .
-					__( 'Go Pro', 'related-categories-for-woocommerce' ) .
+				$custom_links[] = '<a target="_blank" href="https://wpfactory.com/item/related-categories-for-woocommerce/">' .
+					__( 'Get Pro', 'related-categories-for-woocommerce' ) .
 				'</a>';
 			}
 
@@ -210,57 +226,18 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		}
 
 		/**
-		 * Move WC settings tab to WPFactory menu.
-		 *
-		 * @version 2.0.0
-		 * @since   1.9.8
-		 */
-		public function move_wc_settings_tab_to_wpfactory_menu() {
-			if ( ! class_exists( '\WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu' ) ) {
-				return;
-			}
-
-			$wpfactory_admin_menu = \WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu::get_instance();
-
-			if ( ! method_exists( $wpfactory_admin_menu, 'move_wc_settings_tab_to_wpfactory_menu' ) ) {
-				return;
-			}
-
-			$wpfactory_admin_menu->move_wc_settings_tab_to_wpfactory_menu(
-				array(
-					'wc_settings_tab_id' => 'alg_wc_related_categories',
-					'menu_title'         => __( 'Related Categories', 'related-categories-for-woocommerce' ),
-					'page_title'         => __( 'Related Categories for WooCommerce', 'related-categories-for-woocommerce' ),
-					'plugin_icon'        => array(
-						'get_url_method'    => 'wporg_plugins_api',
-						'wporg_plugin_slug' => 'related-categories-for-woocommerce',
-					),
-				)
-			);
-		}
-
-		/**
-		 * Add WooCommerce settings tab.
-		 *
-		 * @version 2.0.0
-		 * @since   1.0.0
-		 *
-		 * @param array $settings Array of WooCommerce settings.
-		 *
-		 * @return array Modified array of WooCommerce settings.
-		 */
-		public function add_woocommerce_settings_tab( $settings ) {
-			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-related-categories-settings.php';
-			return $settings;
-		}
-
-		/**
 		 * Version updated.
 		 *
 		 * @version 1.0.0
 		 * @since   1.0.0
 		 */
 		public function version_updated() {
+			$from = (string) get_option( 'alg_wc_related_categories_version', '' );
+			if ( '' !== $from && version_compare( $from, '3.0.0', '<' ) ) {
+				// Tell the owner once where the settings moved, and drop lists cached by the old version.
+				update_option( 'alg_wc_related_categories_moved_notice', 'yes', false );
+				$this->core->transients->delete_all();
+			}
 			update_option( 'alg_wc_related_categories_version', $this->version );
 		}
 
