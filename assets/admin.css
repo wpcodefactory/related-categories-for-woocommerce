@@ -175,7 +175,8 @@ fieldset.wpf-rcat-row legend { float: left; flex: 1; padding: 0; }
 	.wpf-rcat-card summary .wpf-rcat-sub { display: block; margin-inline-start: 0; }
 	.wpf-rcat-look { width: calc(50% - 6px); }
 	fieldset.wpf-rcat-row { display: block; }
-	fieldset.wpf-rcat-row legend { float: none; }
+	fieldset.wpf-rcat-row legend { width: 100%; }
+	.wpf-rcat-checks { clear: both; padding-top: 6px; }
 	.wpf-rcat-order { padding: 4px 16px; }
 	.wpf-rcat-order li { flex-wrap: wrap; }
 	.wpf-rcat-pro-box { padding: 16px; }
