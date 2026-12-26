@@ -4,7 +4,7 @@ Tags: woocommerce, related categories, product categories, internal linking, cat
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ No. Your settings and your shop pages stay the same. The settings moved to WPFac
 1. Related Categories for WooCommerce - Frontend.
 
 == Changelog ==
+
+= 3.0.1 - 26/12/2026 =
+* Dev - Settings screens use the plain WordPress look, with a new header bar. Settings, options and shop pages stay the same.
 
 = 3.0.0 - 23/12/2026 =
 * New - One screen at WPFactory > Related Categories. The old WooCommerce settings tab opens it.
@@ -290,6 +293,9 @@ No. Your settings and your shop pages stay the same. The settings moved to WPFac
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.1 =
+The settings screens use the plain WordPress look. Your settings and shop pages stay the same.
 
 = 3.0.0 =
 New screen with a preview, a block, and categories chosen by hand. Your settings and shop pages stay the same.

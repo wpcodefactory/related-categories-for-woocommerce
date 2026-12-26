@@ -110,8 +110,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 		/**
 		 * White bar at the top: logo, name, version, links and the tabs.
 		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
+		 * @version 3.0.1
+		 * @since   3.0.1
 		 *
 		 * @param string $tab  Open tab.
 		 * @param bool   $free Is this the free version?
@@ -141,8 +141,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 		/**
 		 * What Pro adds, next to the settings. Free version only.
 		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
+		 * @version 3.0.1
+		 * @since   3.0.1
 		 */
 		protected function pro_box() {
 			echo '<aside class="wpf-rcat-card wpf-rcat-pro-box"><h2>' . esc_html__( 'Do more with Pro', 'related-categories-for-woocommerce' ) . '</h2><ul>';
@@ -164,8 +164,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 		/**
 		 * "Pro" badge, a link to the Pro version.
 		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
+		 * @version 3.0.1
+		 * @since   3.0.1
 		 *
 		 * @return string
 		 */

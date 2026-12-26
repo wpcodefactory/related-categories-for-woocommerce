@@ -3,7 +3,7 @@
  * Plugin Name: Related Categories for WooCommerce: Category Links, Grid & Block
  * Plugin URI: https://wpfactory.com/item/related-categories-for-woocommerce/
  * Description: Show related product categories on WooCommerce product and category pages.
- * Version: 3.0.0
+ * Version: 3.0.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 6.0
@@ -52,7 +52,7 @@ if ( 'related-categories-for-woocommerce.php' === basename( __FILE__ ) ) {
  * @version 1.0.0
  * @since   1.0.0
  */
-defined( 'ALG_WC_RELATED_CATEGORIES_VERSION' ) || define( 'ALG_WC_RELATED_CATEGORIES_VERSION', '3.0.0' );
+defined( 'ALG_WC_RELATED_CATEGORIES_VERSION' ) || define( 'ALG_WC_RELATED_CATEGORIES_VERSION', '3.0.1' );
 
 /**
  * Plugin file.
