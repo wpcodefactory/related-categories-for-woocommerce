@@ -13,4 +13,11 @@
 	$(document).on('change', 'input[name="look"]', function () {
 		if ('custom' === this.value) { $('.wpf-rcat details').prop('open', true); }
 	});
+	// Phone: bring the open tab into view.
+	$(function () {
+		var row = document.querySelector('.wpf-rcat-tabs'), on = row && row.querySelector('.on');
+		if (on && row.scrollWidth > row.clientWidth) {
+			row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - 20;
+		}
+	});
 })(jQuery);

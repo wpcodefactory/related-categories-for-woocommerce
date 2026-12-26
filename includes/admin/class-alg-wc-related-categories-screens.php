@@ -68,29 +68,17 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 			$tab  = sanitize_key( self::get( 'tab', 'product' ) );
 			$tab  = ( isset( $this->tabs()[ $tab ] ) ? $tab : 'product' );
 			$free = ! Alg_WC_Related_Categories_Admin::pro_on();
-			echo '<div class="wrap wpf-rcat"><header class="wpf-rcat-top"><div class="wpf-rcat-brand">';
-			echo '<img class="brand-mark" src="' . esc_url( alg_wc_related_categories()->plugin_url() . '/assets/icon.svg' ) . '" width="32" height="32" alt="">';
-			echo '<div><strong>' . esc_html__( 'Related Categories', 'related-categories-for-woocommerce' ) . '</strong><span>' . esc_html( $free ? __( 'for WooCommerce', 'related-categories-for-woocommerce' ) : __( 'Pro', 'related-categories-for-woocommerce' ) ) . '</span></div></div><div class="wpf-rcat-top-right">';
-
-			/**
-			 * Right side of the header (Pro: AI credits).
-			 *
-			 * @since 3.0.0
-			 */
-			do_action( 'alg_wc_related_categories_header' );
-			if ( $free ) {
-				echo '<a class="wpf-rcat-btn secondary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_Related_Categories_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'related-categories-for-woocommerce' ) . '</a>';
-			}
-			echo '</div></header><nav class="wpf-rcat-tabs" aria-label="' . esc_attr__( 'Related Categories sections', 'related-categories-for-woocommerce' ) . '">';
-			foreach ( $this->tabs() as $key => $label ) {
-				echo '<a href="' . esc_url( Alg_WC_Related_Categories_Admin::url( array( 'tab' => $key ) ) ) . '"' . ( $key === $tab ? ' class="on" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
-			}
-			echo '</nav><hr class="wp-header-end">';
+			$this->header_bar( $tab, $free );
+			echo '<div class="wrap wpf-rcat"><hr class="wp-header-end">';
 			$flash = Alg_WC_Related_Categories_Admin::take_flash();
 			if ( $flash ) {
 				self::banner( $flash['type'], esc_html( $flash['text'] ) );
 			}
-			echo '<main>';
+			echo '<main class="wpf-rcat-layout' . ( $free ? ' has-pro-box' : '' ) . '">';
+			if ( $free ) {
+				$this->pro_box();
+			}
+			echo '<div class="wpf-rcat-main">';
 			switch ( $tab ) {
 				case 'category':
 					$this->view_section( 'loop' );
@@ -116,7 +104,73 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 				default:
 					$this->view_section( 'single' );
 			}
-			echo '</main></div>';
+			echo '</div></main></div>';
+		}
+
+		/**
+		 * White bar at the top: logo, name, version, links and the tabs.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $tab  Open tab.
+		 * @param bool   $free Is this the free version?
+		 */
+		protected function header_bar( $tab, $free ) {
+			echo '<div class="wpf-rcat-header"><div class="wpf-rcat-header-row">';
+			echo '<img src="' . esc_url( alg_wc_related_categories()->plugin_url() . '/assets/icon.svg' ) . '" width="40" height="40" alt="">';
+			echo '<div class="wpf-rcat-header-name"><strong>' . esc_html( $free ? __( 'Related Categories for WooCommerce', 'related-categories-for-woocommerce' ) : __( 'Related Categories for WooCommerce Pro', 'related-categories-for-woocommerce' ) ) . '</strong><span>' . esc_html(
+				/* translators: %s: version number. */
+				sprintf( __( 'Version %s', 'related-categories-for-woocommerce' ), ALG_WC_RELATED_CATEGORIES_VERSION )
+			) . '</span></div><div class="wpf-rcat-header-links">';
+			/**
+			 * Right side of the header.
+			 *
+			 * @since 3.0.0
+			 */
+			do_action( 'alg_wc_related_categories_header' );
+			echo '<a href="https://wpfactory.com/docs/related-categories/" target="_blank" rel="noopener">' . esc_html__( 'Documentation', 'related-categories-for-woocommerce' ) . '</a>';
+			echo '<a href="https://wpfactory.com/contact-us/" target="_blank" rel="noopener">' . esc_html__( 'Support', 'related-categories-for-woocommerce' ) . '</a>';
+			echo '</div></div><nav class="wpf-rcat-tabs" aria-label="' . esc_attr__( 'Related Categories sections', 'related-categories-for-woocommerce' ) . '">';
+			foreach ( $this->tabs() as $key => $label ) {
+				echo '<a href="' . esc_url( Alg_WC_Related_Categories_Admin::url( array( 'tab' => $key ) ) ) . '"' . ( $key === $tab ? ' class="on" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
+			}
+			echo '</nav></div>';
+		}
+
+		/**
+		 * What Pro adds, next to the settings. Free version only.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		protected function pro_box() {
+			echo '<aside class="wpf-rcat-card wpf-rcat-pro-box"><h2>' . esc_html__( 'Do more with Pro', 'related-categories-for-woocommerce' ) . '</h2><ul>';
+			foreach (
+				array(
+					__( 'See and edit all your categories in one table', 'related-categories-for-woocommerce' ),
+					__( 'Find empty pages, and categories nobody links to', 'related-categories-for-woocommerce' ),
+					__( 'Let AI suggest links, and check them before you save', 'related-categories-for-woocommerce' ),
+					__( 'Choose categories for each product', 'related-categories-for-woocommerce' ),
+					__( 'Choose categories for each tag and brand', 'related-categories-for-woocommerce' ),
+					__( 'Choose once for every language, with WPML or Polylang', 'related-categories-for-woocommerce' ),
+				) as $line
+			) {
+				echo '<li>' . esc_html( $line ) . '</li>';
+			}
+			echo '</ul><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_Related_Categories_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'related-categories-for-woocommerce' ) . '</a></aside>';
+		}
+
+		/**
+		 * "Pro" badge, a link to the Pro version.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string
+		 */
+		public static function pro_badge() {
+			return ' <a class="wpf-rcat-pro-badge" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_Related_Categories_Admin::PRO_URL ) . '" title="' . esc_attr__( 'Get Pro', 'related-categories-for-woocommerce' ) . '">' . esc_html__( 'Pro', 'related-categories-for-woocommerce' ) . '</a>';
 		}
 
 		/**
@@ -197,7 +251,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 			$id = 'rcat-' . $name;
 			echo '<div class="wpf-rcat-row"><label class="wpf-rcat-label" for="' . esc_attr( $id ) . '">' . esc_html( $label );
 			if ( $attrs ) {
-				echo ' <b class="wpf-rcat-state pro">' . esc_html__( 'Pro', 'related-categories-for-woocommerce' ) . '</b>';
+				echo wp_kses_post( self::pro_badge() );
 			}
 			echo ( $help ? '<span id="' . esc_attr( $id ) . '-help">' . wp_kses_post( $help ) . '</span>' : '' ) . '</label>';
 			echo '<label class="wpf-rcat-switch"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="yes"' . checked( $on, true, false ) . ( $help ? ' aria-describedby="' . esc_attr( $id ) . '-help"' : '' );
@@ -225,7 +279,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 			foreach ( ( $args['attrs'] ?? array() ) as $key => $attr ) {
 				$attrs .= ' ' . esc_attr( $key ) . '="' . esc_attr( $attr ) . '"';
 			}
-			echo '<div class="wpf-rcat-field"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+			echo '<div class="wpf-rcat-field"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>' . ( empty( $args['pro'] ) ? '' : wp_kses_post( self::pro_badge() ) );
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $attrs is escaped above.
 			if ( 'select' === $type ) {
 				echo '<select' . $attrs . '>';
@@ -243,25 +297,6 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 				echo '<span class="wpf-rcat-sub" id="' . esc_attr( $id ) . '-help">' . wp_kses_post( $args['help'] ) . '</span>';
 			}
 			echo '</div>';
-		}
-
-		/**
-		 * "You will need Pro" note, empty in Pro.
-		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
-		 *
-		 * @return string
-		 */
-		public static function pro_note() {
-			if ( Alg_WC_Related_Categories_Admin::pro_on() ) {
-				return '';
-			}
-			return ' ' . sprintf(
-				/* translators: %s: link to the Pro version. */
-				__( 'You will need %s to use this.', 'related-categories-for-woocommerce' ),
-				'<a target="_blank" rel="noopener" href="' . esc_url( Alg_WC_Related_Categories_Admin::PRO_URL ) . '">Related Categories for WooCommerce Pro</a>'
-			);
 		}
 
 		/**
@@ -332,14 +367,13 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 				)
 			);
 			$pro  = Alg_WC_Related_Categories_Admin::pro_attributes();
-			$note = self::pro_note();
 			$is_p = fn( $key ) => ( ! $pro && $is( $key ) );
 			if ( $single ) {
-				self::switch_row( 'relate_per_product', $is_p( 'relate_per_product' ), __( 'Per product', 'related-categories-for-woocommerce' ), __( 'Adds a "Related categories" box to every product.', 'related-categories-for-woocommerce' ) . $note, $pro );
-				self::switch_row( 'relate_per_product_override', ( $pro ? true : $is( 'relate_per_product_override' ) ), __( 'Per product: show only those', 'related-categories-for-woocommerce' ), __( 'Off: they are added to the automatic ones.', 'related-categories-for-woocommerce' ) . $note, $pro );
+				self::switch_row( 'relate_per_product', $is_p( 'relate_per_product' ), __( 'Per product', 'related-categories-for-woocommerce' ), __( 'Adds a "Related categories" box to every product.', 'related-categories-for-woocommerce' ), $pro );
+				self::switch_row( 'relate_per_product_override', ( $pro ? true : $is( 'relate_per_product_override' ) ), __( 'Per product: show only those', 'related-categories-for-woocommerce' ), __( 'Off: they are added to the automatic ones.', 'related-categories-for-woocommerce' ), $pro );
 			}
-			self::switch_row( 'relate_per_tag', $is_p( 'relate_per_tag' ), __( 'Per tag', 'related-categories-for-woocommerce' ), __( 'Adds the field to every product tag, and shows the section on tag pages.', 'related-categories-for-woocommerce' ) . $note, $pro );
-			$this->taxonomy_choice( $o, $pro, $note );
+			self::switch_row( 'relate_per_tag', $is_p( 'relate_per_tag' ), __( 'Per tag', 'related-categories-for-woocommerce' ), __( 'Adds the field to every product tag, and shows the section on tag pages.', 'related-categories-for-woocommerce' ), $pro );
+			$this->taxonomy_choice( $o, $pro );
 			self::card_end();
 
 			// Look.
@@ -387,7 +421,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 			self::card_end();
 
 			$this->more_options( $type, $o, $is, $look );
-			echo '<div class="wpf-rcat-actions wpf-rcat-savebar"><button type="submit" class="wpf-rcat-btn primary">' . esc_html__( 'Save', 'related-categories-for-woocommerce' ) . '</button></div></form>';
+			echo '<div class="wpf-rcat-actions wpf-rcat-savebar"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'related-categories-for-woocommerce' ) . '</button></div></form>';
 		}
 
 		/**
@@ -398,9 +432,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 		 *
 		 * @param array  $o    Options.
 		 * @param array  $pro  Lock attributes.
-		 * @param string $note Pro note.
 		 */
-		protected function taxonomy_choice( $o, $pro, $note ) {
+		protected function taxonomy_choice( $o, $pro ) {
 			$stored  = ( $pro ? array() : array_filter( array_map( 'trim', explode( ',', (string) $o['relate_per_taxonomy'] ) ) ) );
 			$choices = array();
 			foreach ( get_object_taxonomies( 'product', 'objects' ) as $taxonomy ) {
@@ -414,7 +447,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 			if ( ! $choices ) {
 				return;
 			}
-			echo '<fieldset class="wpf-rcat-row"><legend class="wpf-rcat-label">' . esc_html__( 'Per brand or other group', 'related-categories-for-woocommerce' ) . ( $pro ? ' <b class="wpf-rcat-state pro">' . esc_html__( 'Pro', 'related-categories-for-woocommerce' ) . '</b>' : '' ) . '<span>' . wp_kses_post( __( 'Adds the field to each of them, and shows the section on their pages.', 'related-categories-for-woocommerce' ) . $note ) . '</span></legend><div class="wpf-rcat-checks">';
+			echo '<fieldset class="wpf-rcat-row"><legend class="wpf-rcat-label">' . esc_html__( 'Per brand or other group', 'related-categories-for-woocommerce' ) . ( $pro ? wp_kses_post( self::pro_badge() ) : '' ) . '<span>' . esc_html__( 'Adds the field to each of them, and shows the section on their pages.', 'related-categories-for-woocommerce' ) . '</span></legend><div class="wpf-rcat-checks">';
 			foreach ( $choices as $name => $label ) {
 				echo '<label class="wpf-rcat-check"><input type="checkbox" name="relate_per_taxonomy[]" value="' . esc_attr( $name ) . '"' . checked( in_array( $name, $stored, true ), true, false ) . disabled( ! empty( $pro ), true, false ) . '> ' . esc_html( $label ) . '</label>';
 			}
@@ -618,7 +651,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 						echo '<option value="' . esc_attr( $cat->term_id ) . '" selected>' . esc_html( self::path( $cat->term_id ) ) . '</option>';
 					}
 				}
-				echo '</select> <button class="wpf-rcat-btn secondary">' . esc_html__( 'Show', 'related-categories-for-woocommerce' ) . '</button></div></form>';
+				echo '</select> <button class="button">' . esc_html__( 'Show', 'related-categories-for-woocommerce' ) . '</button></div></form>';
 			}
 			echo '</div></section>';
 			if ( ! $product && ! $cat ) {
@@ -646,7 +679,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 				sprintf( _n( 'Shows %s category.', 'Shows %s categories.', count( $terms ), 'related-categories-for-woocommerce' ), number_format_i18n( count( $terms ) ) )
 			) . '</p></div>';
 			if ( ! is_wp_error( $url ) ) {
-				echo '<a class="wpf-rcat-btn secondary" target="_blank" rel="noopener" href="' . esc_url( $url ) . '">' . esc_html__( 'Open the page', 'related-categories-for-woocommerce' ) . '</a>';
+				echo '<a class="button" target="_blank" rel="noopener" href="' . esc_url( $url ) . '">' . esc_html__( 'Open the page', 'related-categories-for-woocommerce' ) . '</a>';
 			}
 			echo '</div>';
 			if ( 'yes' !== $options['enabled'] ) {
@@ -706,8 +739,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 		 * @since   3.0.0
 		 */
 		protected function view_map_locked() {
-			self::head( __( 'Link map', 'related-categories-for-woocommerce' ), __( 'One table of all your categories: what each page shows, which pages are empty, and which categories nobody links to.', 'related-categories-for-woocommerce' ) . self::pro_note() );
-			echo '<section class="wpf-rcat-card wpf-rcat-locked"><div class="wpf-rcat-table-wrap"><table class="wpf-rcat-table"><thead><tr><th scope="col">' . esc_html__( 'Category', 'related-categories-for-woocommerce' ) . '</th><th scope="col">' . esc_html__( 'Chosen by you', 'related-categories-for-woocommerce' ) . '</th></tr></thead><tbody>';
+			self::head( __( 'Link map', 'related-categories-for-woocommerce' ), __( 'One table of all your categories: what each page shows, which pages are empty, and which categories nobody links to.', 'related-categories-for-woocommerce' ) );
+			echo '<section class="wpf-rcat-card is-pro"><div class="wpf-rcat-card-head"><div><h2>' . esc_html__( 'All your categories', 'related-categories-for-woocommerce' ) . wp_kses_post( self::pro_badge() ) . '</h2></div><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_Related_Categories_Admin::PRO_URL ) . '">' . esc_html__( 'Unlock with Pro', 'related-categories-for-woocommerce' ) . '</a></div><div class="wpf-rcat-table-wrap"><table class="wpf-rcat-table"><thead><tr><th scope="col">' . esc_html__( 'Category', 'related-categories-for-woocommerce' ) . '</th><th scope="col">' . esc_html__( 'Chosen by you', 'related-categories-for-woocommerce' ) . '</th></tr></thead><tbody>';
 			$terms = get_terms(
 				array(
 					'taxonomy'   => 'product_cat',
@@ -770,16 +803,16 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Screens' ) ) :
 						'polylang' => __( 'Yes, with Polylang: use the main language', 'related-categories-for-woocommerce' ),
 					),
 					'attrs'   => $pro,
-					'help'    => trim( self::pro_note() ),
+					'pro'     => (bool) $pro,
 				)
 			);
 			self::card_end();
-			echo '<div class="wpf-rcat-actions"><button class="wpf-rcat-btn primary">' . esc_html__( 'Save', 'related-categories-for-woocommerce' ) . '</button><button class="wpf-rcat-btn secondary" name="do" value="clear">' . esc_html__( 'Clear remembered lists', 'related-categories-for-woocommerce' ) . '</button></div></form>';
+			echo '<div class="wpf-rcat-actions wpf-rcat-savebar"><button class="button button-primary">' . esc_html__( 'Save', 'related-categories-for-woocommerce' ) . '</button><button class="button" name="do" value="clear">' . esc_html__( 'Clear remembered lists', 'related-categories-for-woocommerce' ) . '</button></div></form>';
 
 			self::form_open( 'tools' );
 			self::card( __( 'Reset', 'related-categories-for-woocommerce' ), __( 'Puts the settings of one tab back to the defaults. Categories chosen by hand are kept.', 'related-categories-for-woocommerce' ) );
 			echo '<input type="hidden" name="do" value="reset"><div class="wpf-rcat-inline"><label class="screen-reader-text" for="rcat-what">' . esc_html__( 'Settings to reset', 'related-categories-for-woocommerce' ) . '</label><select name="what" id="rcat-what"><option value="single">' . esc_html__( 'Product pages', 'related-categories-for-woocommerce' ) . '</option><option value="loop">' . esc_html__( 'Category pages', 'related-categories-for-woocommerce' ) . '</option></select>';
-			echo '<label class="wpf-rcat-check"><input type="checkbox" name="confirm" value="1"> ' . esc_html__( 'Yes, reset these settings', 'related-categories-for-woocommerce' ) . '</label><button class="wpf-rcat-btn danger">' . esc_html__( 'Reset', 'related-categories-for-woocommerce' ) . '</button></div>';
+			echo '<label class="wpf-rcat-check"><input type="checkbox" name="confirm" value="1"> ' . esc_html__( 'Yes, reset these settings', 'related-categories-for-woocommerce' ) . '</label><button class="button wpf-rcat-danger">' . esc_html__( 'Reset', 'related-categories-for-woocommerce' ) . '</button></div>';
 			self::card_end();
 			echo '</form>';
 		}

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T09:36:24+00:00\n"
+"POT-Creation-Date: 2026-12-26T10:48:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: related-categories-for-woocommerce\n"
@@ -40,7 +40,6 @@ msgid "https://wpfactory.com"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-admin.php:122
-#: includes/admin/class-alg-wc-related-categories-screens.php:73
 #: includes/class-alg-wc-related-categories-block.php:58
 #: includes/class-alg-wc-related-categories-widget.php:38
 #: includes/pro/class-alg-wc-related-categories-pro-ai.php:70
@@ -50,6 +49,7 @@ msgid "Related Categories"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-admin.php:123
+#: includes/admin/class-alg-wc-related-categories-screens.php:122
 msgid "Related Categories for WooCommerce"
 msgstr ""
 
@@ -157,508 +157,543 @@ msgid "Those settings are back to the defaults. Categories you chose by hand are
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-screens.php:50
-#: includes/admin/class-alg-wc-related-categories-screens.php:781
+#: includes/admin/class-alg-wc-related-categories-screens.php:814
 msgid "Product pages"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-screens.php:51
-#: includes/admin/class-alg-wc-related-categories-screens.php:781
+#: includes/admin/class-alg-wc-related-categories-screens.php:814
 msgid "Category pages"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-screens.php:52
-#: includes/admin/class-alg-wc-related-categories-screens.php:603
+#: includes/admin/class-alg-wc-related-categories-screens.php:636
 msgid "Preview"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-screens.php:53
-#: includes/admin/class-alg-wc-related-categories-screens.php:709
+#: includes/admin/class-alg-wc-related-categories-screens.php:742
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:194
 msgid "Link map"
 msgstr ""
 
 #: includes/admin/class-alg-wc-related-categories-screens.php:54
-#: includes/admin/class-alg-wc-related-categories-screens.php:738
+#: includes/admin/class-alg-wc-related-categories-screens.php:771
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:73
-msgid "for WooCommerce"
+#: includes/admin/class-alg-wc-related-categories-screens.php:122
+msgid "Related Categories for WooCommerce Pro"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:73
-#: includes/admin/class-alg-wc-related-categories-screens.php:200
-#: includes/admin/class-alg-wc-related-categories-screens.php:417
-msgid "Pro"
+#. translators: %s: version number.
+#: includes/admin/class-alg-wc-related-categories-screens.php:124
+#, php-format
+msgid "Version %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:82
+#: includes/admin/class-alg-wc-related-categories-screens.php:132
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:133
+msgid "Support"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:134
+msgid "Related Categories sections"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:148
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:151
+msgid "See and edit all your categories in one table"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:152
+msgid "Find empty pages, and categories nobody links to"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:153
+msgid "Let AI suggest links, and check them before you save"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:154
+msgid "Choose categories for each product"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:155
+msgid "Choose categories for each tag and brand"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:156
+msgid "Choose once for every language, with WPML or Polylang"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:161
+#: includes/admin/class-alg-wc-related-categories-screens.php:173
 #: includes/class-alg-wc-related-categories.php:205
 msgid "Get Pro"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:84
-msgid "Related Categories sections"
+#: includes/admin/class-alg-wc-related-categories-screens.php:173
+msgid "Pro"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:207
+#: includes/admin/class-alg-wc-related-categories-screens.php:261
 msgid "On"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:207
+#: includes/admin/class-alg-wc-related-categories-screens.php:261
 msgid "Off"
 msgstr ""
 
-#. translators: %s: link to the Pro version.
-#: includes/admin/class-alg-wc-related-categories-screens.php:262
-#, php-format
-msgid "You will need %s to use this."
-msgstr ""
-
-#: includes/admin/class-alg-wc-related-categories-screens.php:282
+#: includes/admin/class-alg-wc-related-categories-screens.php:317
 msgid "Related categories on product pages"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:282
+#: includes/admin/class-alg-wc-related-categories-screens.php:317
 msgid "Related categories on category pages"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:284
+#: includes/admin/class-alg-wc-related-categories-screens.php:319
 msgid "Help shoppers who like a product find the categories around it."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:285
+#: includes/admin/class-alg-wc-related-categories-screens.php:320
 msgid "Help shoppers move from one category to the next."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:286
+#: includes/admin/class-alg-wc-related-categories-screens.php:321
 msgid "See what a page shows"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:293
+#: includes/admin/class-alg-wc-related-categories-screens.php:328
 msgid "Show on product pages"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:293
+#: includes/admin/class-alg-wc-related-categories-screens.php:328
 msgid "Show on category pages"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:299
+#: includes/admin/class-alg-wc-related-categories-screens.php:334
 #: assets/block.js:20
 msgid "Heading"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:301
+#: includes/admin/class-alg-wc-related-categories-screens.php:336
 #: includes/admin/class-alg-wc-related-categories-term-fields.php:86
 #: includes/class-alg-wc-related-categories-frontend.php:93
 #: includes/pro/settings/class-alg-wc-related-categories-settings-per-product.php:47
 msgid "Related categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:302
+#: includes/admin/class-alg-wc-related-categories-screens.php:337
 msgid "Your heading is written in \"HTML before the section\" under More options. Put %title% there to use this field."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:308
+#: includes/admin/class-alg-wc-related-categories-screens.php:343
 msgid "Where"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:317
-#: includes/admin/class-alg-wc-related-categories-screens.php:439
+#: includes/admin/class-alg-wc-related-categories-screens.php:352
+#: includes/admin/class-alg-wc-related-categories-screens.php:472
 msgid "Which categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:317
+#: includes/admin/class-alg-wc-related-categories-screens.php:352
 msgid "Found through your category tree. Turn on as many as you like."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:318
+#: includes/admin/class-alg-wc-related-categories-screens.php:353
 msgid "Categories next to it"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:318
+#: includes/admin/class-alg-wc-related-categories-screens.php:353
 msgid "With the same parent. For Jackets: Shirts, Trousers."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:319
+#: includes/admin/class-alg-wc-related-categories-screens.php:354
 msgid "Subcategories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:319
+#: includes/admin/class-alg-wc-related-categories-screens.php:354
 msgid "For Jackets: Rain jackets, Winter jackets."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:320
+#: includes/admin/class-alg-wc-related-categories-screens.php:355
 msgid "Parent categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:320
+#: includes/admin/class-alg-wc-related-categories-screens.php:355
 msgid "For Jackets: Men, Clothing."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:321
+#: includes/admin/class-alg-wc-related-categories-screens.php:356
 msgid "The product's own categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:321
+#: includes/admin/class-alg-wc-related-categories-screens.php:356
 msgid "The category itself"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:322
+#: includes/admin/class-alg-wc-related-categories-screens.php:357
 msgid "Main categories when nothing else fits"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:322
+#: includes/admin/class-alg-wc-related-categories-screens.php:357
 msgid "For shops without subcategories: the section shows your main categories instead of staying empty."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:323
-#: includes/admin/class-alg-wc-related-categories-screens.php:551
-#: includes/admin/class-alg-wc-related-categories-screens.php:710
-#: includes/admin/class-alg-wc-related-categories-screens.php:719
+#: includes/admin/class-alg-wc-related-categories-screens.php:358
+#: includes/admin/class-alg-wc-related-categories-screens.php:584
+#: includes/admin/class-alg-wc-related-categories-screens.php:743
+#: includes/admin/class-alg-wc-related-categories-screens.php:752
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:189
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:263
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:278
 msgid "Chosen by you"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:327
+#: includes/admin/class-alg-wc-related-categories-screens.php:362
 #: includes/class-alg-wc-related-categories-widget.php:357
 msgid "Per category"
 msgstr ""
 
 #. translators: %s: link to the product categories.
-#: includes/admin/class-alg-wc-related-categories-screens.php:330
+#: includes/admin/class-alg-wc-related-categories-screens.php:365
 #, php-format
 msgid "Adds a \"Related categories\" field to every category in %s."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:331
-#: includes/admin/class-alg-wc-related-categories-screens.php:725
+#: includes/admin/class-alg-wc-related-categories-screens.php:366
+#: includes/admin/class-alg-wc-related-categories-screens.php:758
 #: includes/class-alg-wc-related-categories-widget.php:188
 msgid "Products > Categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:338
+#: includes/admin/class-alg-wc-related-categories-screens.php:372
 #: includes/class-alg-wc-related-categories-widget.php:405
 #: includes/class-alg-wc-related-categories-widget.php:414
 msgid "Per product"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:338
+#: includes/admin/class-alg-wc-related-categories-screens.php:372
 msgid "Adds a \"Related categories\" box to every product."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:339
+#: includes/admin/class-alg-wc-related-categories-screens.php:373
 msgid "Per product: show only those"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:339
+#: includes/admin/class-alg-wc-related-categories-screens.php:373
 msgid "Off: they are added to the automatic ones."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:341
+#: includes/admin/class-alg-wc-related-categories-screens.php:375
 #: includes/class-alg-wc-related-categories-widget.php:373
 msgid "Per tag"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:341
+#: includes/admin/class-alg-wc-related-categories-screens.php:375
 msgid "Adds the field to every product tag, and shows the section on tag pages."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:346
+#: includes/admin/class-alg-wc-related-categories-screens.php:380
 msgid "How it looks"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:347
+#: includes/admin/class-alg-wc-related-categories-screens.php:381
 #: assets/block.js:22
 msgid "Look"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:350
+#: includes/admin/class-alg-wc-related-categories-screens.php:384
 #: assets/block.js:25
 msgid "Image grid"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:351
+#: includes/admin/class-alg-wc-related-categories-screens.php:385
 #: assets/block.js:26
 msgid "List"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:352
+#: includes/admin/class-alg-wc-related-categories-screens.php:386
 #: assets/block.js:27
 msgid "Pills"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:353
+#: includes/admin/class-alg-wc-related-categories-screens.php:387
 msgid "My own template"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:362
+#: includes/admin/class-alg-wc-related-categories-screens.php:396
 #: assets/block.js:31
 msgid "How many categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:371
+#: includes/admin/class-alg-wc-related-categories-screens.php:405
 #: assets/block.js:32
 msgid "Columns (image grid)"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:380
+#: includes/admin/class-alg-wc-related-categories-screens.php:414
 #: includes/class-alg-wc-related-categories-widget.php:206
 msgid "Order"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:390
-#: includes/admin/class-alg-wc-related-categories-screens.php:777
+#: includes/admin/class-alg-wc-related-categories-screens.php:424
+#: includes/admin/class-alg-wc-related-categories-screens.php:810
 msgid "Save"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:417
+#: includes/admin/class-alg-wc-related-categories-screens.php:450
 msgid "Per brand or other group"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:417
+#: includes/admin/class-alg-wc-related-categories-screens.php:450
 msgid "Adds the field to each of them, and shows the section on their pages."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:437
+#: includes/admin/class-alg-wc-related-categories-screens.php:470
 msgid "More options"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:437
+#: includes/admin/class-alg-wc-related-categories-screens.php:470
 msgid "Fine tuning, own template, images, widget"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:440
+#: includes/admin/class-alg-wc-related-categories-screens.php:473
 msgid "Leave out categories without products"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:441
+#: includes/admin/class-alg-wc-related-categories-screens.php:474
 msgid "Next to it: with their subcategories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:442
+#: includes/admin/class-alg-wc-related-categories-screens.php:475
 msgid "Next to it: also one level up and higher"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:442
+#: includes/admin/class-alg-wc-related-categories-screens.php:475
 msgid "For Jackets in Men: everything in Clothing, so Women too."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:443
+#: includes/admin/class-alg-wc-related-categories-screens.php:476
 msgid "Next to it: also between main categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:443
+#: includes/admin/class-alg-wc-related-categories-screens.php:476
 msgid "For Books: Toys, Garden and your other main categories."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:444
+#: includes/admin/class-alg-wc-related-categories-screens.php:477
 msgid "Subcategories: every level"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:445
+#: includes/admin/class-alg-wc-related-categories-screens.php:478
 msgid "Parent categories: every level"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:447
+#: includes/admin/class-alg-wc-related-categories-screens.php:480
 msgid "The category itself: always first"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:447
+#: includes/admin/class-alg-wc-related-categories-screens.php:480
 msgid "Works with your own template."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:451
+#: includes/admin/class-alg-wc-related-categories-screens.php:484
 msgid "Show the section on"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:455
+#: includes/admin/class-alg-wc-related-categories-screens.php:488
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:186
 msgid "All categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:456
+#: includes/admin/class-alg-wc-related-categories-screens.php:489
 msgid "Categories with subcategories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:457
+#: includes/admin/class-alg-wc-related-categories-screens.php:490
 msgid "Categories without subcategories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:463
+#: includes/admin/class-alg-wc-related-categories-screens.php:496
 msgid "Order and place"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:467
+#: includes/admin/class-alg-wc-related-categories-screens.php:500
 msgid "Direction"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:471
+#: includes/admin/class-alg-wc-related-categories-screens.php:504
 msgid "A to Z, low to high"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:472
+#: includes/admin/class-alg-wc-related-categories-screens.php:505
 msgid "Z to A, high to low"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:474
+#: includes/admin/class-alg-wc-related-categories-screens.php:507
 msgid "Not used with \"Closest first\"."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:480
+#: includes/admin/class-alg-wc-related-categories-screens.php:513
 msgid "Place number"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:483
+#: includes/admin/class-alg-wc-related-categories-screens.php:516
 msgid "Lower is higher on the page. Below the description, related products have 20: use 19 to come before them, 21 to come after."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:483
+#: includes/admin/class-alg-wc-related-categories-screens.php:516
 msgid "Lower is higher on the page."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:488
+#: includes/admin/class-alg-wc-related-categories-screens.php:521
 msgid "Hide WooCommerce's \"Related products\""
 msgstr ""
 
 #. translators: %s: shortcode.
-#: includes/admin/class-alg-wc-related-categories-screens.php:493
+#: includes/admin/class-alg-wc-related-categories-screens.php:526
 #, php-format
 msgid "To place it yourself, add the \"Related Categories\" block in the editor, or this shortcode: %s"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:498
+#: includes/admin/class-alg-wc-related-categories-screens.php:531
 msgid "Images"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:499
+#: includes/admin/class-alg-wc-related-categories-screens.php:532
 msgid "Image grid without images"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:505
+#: includes/admin/class-alg-wc-related-categories-screens.php:538
 msgid "Image size"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:511
+#: includes/admin/class-alg-wc-related-categories-screens.php:544
 msgid "Image for categories without one"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:511
+#: includes/admin/class-alg-wc-related-categories-screens.php:544
 msgid "Address of an image, or its number in the Media library."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:514
+#: includes/admin/class-alg-wc-related-categories-screens.php:547
 msgid "HTML"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:515
+#: includes/admin/class-alg-wc-related-categories-screens.php:548
 msgid "HTML before the section"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:515
+#: includes/admin/class-alg-wc-related-categories-screens.php:548
 msgid "%title% is the heading."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:516
+#: includes/admin/class-alg-wc-related-categories-screens.php:549
 msgid "HTML after the section"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:524
+#: includes/admin/class-alg-wc-related-categories-screens.php:557
 msgid "My own template, for one category"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:528
+#: includes/admin/class-alg-wc-related-categories-screens.php:561
 msgid "Used when \"My own template\" is chosen above. You can use:"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:531
+#: includes/admin/class-alg-wc-related-categories-screens.php:564
 msgid "Between two categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:531
+#: includes/admin/class-alg-wc-related-categories-screens.php:564
 msgid "For your own template. For example a comma and a space."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:533
+#: includes/admin/class-alg-wc-related-categories-screens.php:566
 msgid "Widget"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:534
+#: includes/admin/class-alg-wc-related-categories-screens.php:567
 msgid "Offer a sidebar widget"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:534
+#: includes/admin/class-alg-wc-related-categories-screens.php:567
 msgid "Appearance > Widgets"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:535
+#: includes/admin/class-alg-wc-related-categories-screens.php:568
 msgid "Let each widget choose its own categories"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:552
+#: includes/admin/class-alg-wc-related-categories-screens.php:585
 msgid "This category itself"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:553
+#: includes/admin/class-alg-wc-related-categories-screens.php:586
 msgid "Subcategory"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:554
+#: includes/admin/class-alg-wc-related-categories-screens.php:587
 msgid "Next to it, same parent"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:555
+#: includes/admin/class-alg-wc-related-categories-screens.php:588
 msgid "Parent category"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:556
+#: includes/admin/class-alg-wc-related-categories-screens.php:589
 msgid "Nearby in the same main category"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:557
+#: includes/admin/class-alg-wc-related-categories-screens.php:590
 msgid "Another main category or its subcategory"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:603
+#: includes/admin/class-alg-wc-related-categories-screens.php:636
 msgid "Pick a product or a category to see which categories its page shows, in order, and why. It uses your saved settings."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:607
+#: includes/admin/class-alg-wc-related-categories-screens.php:640
 msgid "Product"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:607
-#: includes/admin/class-alg-wc-related-categories-screens.php:710
+#: includes/admin/class-alg-wc-related-categories-screens.php:640
+#: includes/admin/class-alg-wc-related-categories-screens.php:743
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:263
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:611
+#: includes/admin/class-alg-wc-related-categories-screens.php:644
 msgid "Search for a product"
 msgstr ""
 
 #. translators: %s: category name.
-#: includes/admin/class-alg-wc-related-categories-screens.php:616
+#: includes/admin/class-alg-wc-related-categories-screens.php:649
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:280
 msgid "Search for a category"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:621
+#: includes/admin/class-alg-wc-related-categories-screens.php:654
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:625
+#: includes/admin/class-alg-wc-related-categories-screens.php:658
 msgid "No products yet"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:625
+#: includes/admin/class-alg-wc-related-categories-screens.php:658
 msgid "Add a product with a category, then come back."
 msgstr ""
 
 #. translators: 1: number of categories shown, 2: number of categories that fit.
-#: includes/admin/class-alg-wc-related-categories-screens.php:644
+#: includes/admin/class-alg-wc-related-categories-screens.php:677
 #, php-format
 msgid "Shows %1$s of %2$s category that fits."
 msgid_plural "Shows %1$s of %2$s categories that fit."
@@ -666,35 +701,35 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of categories shown.
-#: includes/admin/class-alg-wc-related-categories-screens.php:646
+#: includes/admin/class-alg-wc-related-categories-screens.php:679
 #, php-format
 msgid "Shows %s category."
 msgid_plural "Shows %s categories."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:649
+#: includes/admin/class-alg-wc-related-categories-screens.php:682
 msgid "Open the page"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:654
+#: includes/admin/class-alg-wc-related-categories-screens.php:687
 msgid "The section is switched off for category pages, so shoppers do not see this yet."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:654
+#: includes/admin/class-alg-wc-related-categories-screens.php:687
 msgid "The section is switched off for product pages, so shoppers do not see this yet."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:654
+#: includes/admin/class-alg-wc-related-categories-screens.php:687
 msgid "Switch it on"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:658
+#: includes/admin/class-alg-wc-related-categories-screens.php:691
 msgid "Nothing shows on this page"
 msgstr ""
 
 #. translators: %s: number of products.
-#: includes/admin/class-alg-wc-related-categories-screens.php:667
+#: includes/admin/class-alg-wc-related-categories-screens.php:700
 #: includes/pro/class-alg-wc-related-categories-pro-link-map.php:276
 #, php-format
 msgid "%s product"
@@ -702,102 +737,110 @@ msgid_plural "%s products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:688
+#: includes/admin/class-alg-wc-related-categories-screens.php:721
 msgid "The categories that fit have no products, and categories without products are left out. You can change that under More options."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:691
+#: includes/admin/class-alg-wc-related-categories-screens.php:724
 msgid "This product has no category. Give it one first."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:694
+#: includes/admin/class-alg-wc-related-categories-screens.php:727
 msgid "The section is limited to some categories under More options, and this one may not be among them."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:697
+#: includes/admin/class-alg-wc-related-categories-screens.php:730
 msgid "No other category fits. Turn on \"Main categories when nothing else fits\", or choose categories yourself."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:699
+#: includes/admin/class-alg-wc-related-categories-screens.php:732
 msgid "No other category fits, or the section is hidden for this page. Choose categories yourself to fill it."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:709
+#: includes/admin/class-alg-wc-related-categories-screens.php:742
 msgid "One table of all your categories: what each page shows, which pages are empty, and which categories nobody links to."
 msgstr ""
 
+#: includes/admin/class-alg-wc-related-categories-screens.php:743
+msgid "All your categories"
+msgstr ""
+
+#: includes/admin/class-alg-wc-related-categories-screens.php:743
+msgid "Unlock with Pro"
+msgstr ""
+
 #. translators: %s: link to the product categories.
-#: includes/admin/class-alg-wc-related-categories-screens.php:724
+#: includes/admin/class-alg-wc-related-categories-screens.php:757
 #, php-format
 msgid "In this version you can choose related categories one category at a time, in %s."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:738
+#: includes/admin/class-alg-wc-related-categories-screens.php:771
 msgid "Speed, languages and reset."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:740
+#: includes/admin/class-alg-wc-related-categories-screens.php:773
 msgid "Speed"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:741
+#: includes/admin/class-alg-wc-related-categories-screens.php:774
 msgid "Remember the lists"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:741
+#: includes/admin/class-alg-wc-related-categories-screens.php:774
 msgid "For shops with many categories. The lists refresh by themselves when you change a category, a product's categories or these settings."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:746
+#: includes/admin/class-alg-wc-related-categories-screens.php:779
 msgid "Remember for (hours)"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:753
+#: includes/admin/class-alg-wc-related-categories-screens.php:786
 msgid "0 means until something changes."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:759
+#: includes/admin/class-alg-wc-related-categories-screens.php:792
 msgid "Languages"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:759
+#: includes/admin/class-alg-wc-related-categories-screens.php:792
 msgid "With WPML or Polylang, each language shows its own categories. This is only about the categories you choose by hand."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:764
+#: includes/admin/class-alg-wc-related-categories-screens.php:797
 msgid "Choose once, use in every language"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:768
+#: includes/admin/class-alg-wc-related-categories-screens.php:801
 msgid "No, I choose in each language"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:769
+#: includes/admin/class-alg-wc-related-categories-screens.php:802
 msgid "Yes, with WPML: use the main language"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:770
+#: includes/admin/class-alg-wc-related-categories-screens.php:803
 msgid "Yes, with Polylang: use the main language"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:777
+#: includes/admin/class-alg-wc-related-categories-screens.php:810
 msgid "Clear remembered lists"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:780
-#: includes/admin/class-alg-wc-related-categories-screens.php:782
+#: includes/admin/class-alg-wc-related-categories-screens.php:813
+#: includes/admin/class-alg-wc-related-categories-screens.php:815
 msgid "Reset"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:780
+#: includes/admin/class-alg-wc-related-categories-screens.php:813
 msgid "Puts the settings of one tab back to the defaults. Categories chosen by hand are kept."
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:781
+#: includes/admin/class-alg-wc-related-categories-screens.php:814
 msgid "Settings to reset"
 msgstr ""
 
-#: includes/admin/class-alg-wc-related-categories-screens.php:782
+#: includes/admin/class-alg-wc-related-categories-screens.php:815
 msgid "Yes, reset these settings"
 msgstr ""
 
