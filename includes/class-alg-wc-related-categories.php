@@ -234,8 +234,11 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		public function version_updated() {
 			$from = (string) get_option( 'alg_wc_related_categories_version', '' );
 			if ( '' !== $from && version_compare( $from, '3.0.0', '<' ) ) {
-				// Tell the owner once where the settings moved, and drop lists cached by the old version.
+				// Tell the owner once where the settings moved.
 				update_option( 'alg_wc_related_categories_moved_notice', 'yes', false );
+			}
+			if ( '' !== $from ) {
+				// Drop lists cached by the old version.
 				$this->core->transients->delete_all();
 			}
 			update_option( 'alg_wc_related_categories_version', $this->version );

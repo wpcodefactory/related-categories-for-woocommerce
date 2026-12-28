@@ -346,7 +346,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 						$related_categories = $this->get_related_categories(
 							$related_categories,
 							$product_category_id,
-							$relate_options
+							$relate_options,
+							$product_category_ids
 						);
 					}
 					if ( $relate_options['current'] ) {
@@ -511,19 +512,48 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 		}
 
 		/**
+		 * Parents and subcategories (at any level) of the given categories that the options leave out.
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @param array $own_ids        Category ids.
+		 * @param array $relate_options The relate options.
+		 *
+		 * @return array
+		 */
+		protected function get_switched_off_ids( $own_ids, $relate_options ) {
+			$all  = array();
+			$keep = $own_ids;
+			foreach ( $own_ids as $id ) {
+				$all = array_merge( $all, $this->get_category_parents( $id, true, false ), $this->get_category_children( $id, true ) );
+				if ( $relate_options['parents'] ) {
+					$keep = array_merge( $keep, $this->get_category_parents( $id, $relate_options['parents_include_grandparents'], false ) );
+				}
+				if ( $relate_options['children'] ) {
+					$keep = array_merge( $keep, $this->get_category_children( $id, $relate_options['children_include_grandchildren'] ) );
+				}
+			}
+			return array_diff( $all, $keep );
+		}
+
+		/**
 		 * Get related categories.
 		 *
-		 * @version 2.1.0
+		 * @version 3.0.1
 		 * @since   1.3.0
 		 *
 		 * @param array $related_categories  The related categories.
 		 * @param int   $product_category_id The product category ID.
 		 * @param array $relate_options      The relate options.
+		 * @param array $own_ids             All categories of the product. Empty: only `$product_category_id`.
 		 *
 		 * @return array The related categories.
 		 */
-		public function get_related_categories( $related_categories, $product_category_id, $relate_options ) {
+		public function get_related_categories( $related_categories, $product_category_id, $relate_options, $own_ids = array() ) {
 			if ( $product_category_id ) {
+				$own_ids = ( empty( $own_ids ) ? array( $product_category_id ) : $own_ids );
+				$found   = array();
 				if ( $relate_options['siblings'] ) {
 					$parent_categories = $this->get_category_parents(
 						$product_category_id,
@@ -547,12 +577,14 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 						if ( false !== $current_category_key ) {
 							unset( $children_categories[ $current_category_key ] );
 						}
-						$related_categories = array_merge( $related_categories, $children_categories );
+						$found = array_merge( $found, $children_categories );
 					}
+					// Parents and subcategories only come from their own options.
+					$found = array_diff( $found, $this->get_switched_off_ids( $own_ids, $relate_options ) );
 				}
 				if ( $relate_options['parents'] ) {
-					$related_categories = array_merge(
-						$related_categories,
+					$found = array_merge(
+						$found,
 						$this->get_category_parents(
 							$product_category_id,
 							$relate_options['parents_include_grandparents'],
@@ -561,14 +593,18 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 					);
 				}
 				if ( $relate_options['children'] ) {
-					$related_categories = array_merge(
-						$related_categories,
+					$found = array_merge(
+						$found,
 						$this->get_category_children(
 							$product_category_id,
 							$relate_options['children_include_grandchildren']
 						)
 					);
 				}
+				if ( empty( $relate_options['current'] ) ) {
+					$found = array_diff( $found, $own_ids );
+				}
+				$related_categories = array_merge( $related_categories, array_values( $found ) );
 				if ( ! empty( $relate_options['per_category'] ) ) {
 					$related_categories = array_merge( $related_categories, $this->get_linked_ids( $product_category_id ) );
 				}
@@ -709,14 +745,14 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 				}
 				if ( $distance < $best[1] ) {
 					$relation = 'near';
-					if ( ! $up ) {
+					if ( ! $common ) {
+						$relation = 'other';
+					} elseif ( ! $up ) {
 						$relation = ( $down ? 'child' : 'current' );
 					} elseif ( ! $down ) {
 						$relation = 'parent';
 					} elseif ( 1 === $up && 1 === $down ) {
 						$relation = 'sibling';
-					} elseif ( ! $common ) {
-						$relation = 'other';
 					}
 					$best = array( $relation, $distance );
 				}
