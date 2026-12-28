@@ -228,7 +228,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories' ) ) :
 		/**
 		 * Version updated.
 		 *
-		 * @version 1.0.0
+		 * @version 3.0.2
 		 * @since   1.0.0
 		 */
 		public function version_updated() {

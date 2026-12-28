@@ -514,8 +514,8 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 		/**
 		 * Parents and subcategories (at any level) of the given categories that the options leave out.
 		 *
-		 * @version 3.0.1
-		 * @since   3.0.1
+		 * @version 3.0.2
+		 * @since   3.0.2
 		 *
 		 * @param array $own_ids        Category ids.
 		 * @param array $relate_options The relate options.
@@ -540,7 +540,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 		/**
 		 * Get related categories.
 		 *
-		 * @version 3.0.1
+		 * @version 3.0.2
 		 * @since   1.3.0
 		 *
 		 * @param array $related_categories  The related categories.
@@ -715,7 +715,7 @@ if ( ! class_exists( 'Alg_WC_Related_Categories_Core' ) ) :
 		 * How a category relates to a page: `linked`, `current`, `child`, `sibling`, `parent`, `near` or `other`, with a
 		 * distance (smaller is closer).
 		 *
-		 * @version 3.0.0
+		 * @version 3.0.2
 		 * @since   3.0.0
 		 *
 		 * @param int   $id      Category id.

@@ -4,7 +4,7 @@ Tags: woocommerce, related categories, product categories, internal linking, cat
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,13 +78,20 @@ Yes. Use the `[alg_wc_related_categories_translate]` shortcode in the heading or
 
 = I updated from version 2. Did my pages change? =
 
-No. Your settings and your shop pages stay the same. The settings moved to WPFactory > Related Categories.
+Your settings stay the same, they moved to WPFactory > Related Categories. Since 3.0.2, categories you switched off no longer show, so some lists can be shorter.
 
 == Screenshots ==
 
 1. Related Categories for WooCommerce - Frontend.
 
 == Changelog ==
+
+= 3.0.2 - 28/12/2026 =
+* Fix - The product's own categories no longer show when that option is off.
+* Fix - "Categories next to it" no longer brings back parent categories or subcategories that are switched off.
+* Fix - Preview: Other main categories are named correctly.
+* Fix - "Transients" are cleared on every plugin update.
+* Dev - Pro: WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 3.0.1 - 26/12/2026 =
 * Dev - Settings screens use the plain WordPress look, with a new header bar. Settings, options and shop pages stay the same.
@@ -293,6 +300,9 @@ No. Your settings and your shop pages stay the same. The settings moved to WPFac
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.2 =
+Categories you switched off no longer show, so some lists can be shorter.
 
 = 3.0.1 =
 The settings screens use the plain WordPress look. Your settings and shop pages stay the same.
